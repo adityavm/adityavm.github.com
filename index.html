@@ -5,6 +5,9 @@
     <meta charset="utf8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <link href="./css/colors.css" rel="stylesheet" />
     <style>
       body {
@@ -41,6 +44,64 @@
         display: flex;
         justify-content: flex-end;
         gap: 6cqw;
+      }
+
+      .links {
+        align-items: flex-end;
+      }
+
+      .creating {
+        position: relative;
+      }
+
+      .creating button {
+        display: none;
+        padding: 2px 6px;
+        border: 0;
+        background: none;
+        color: var(--accent);
+        font: inherit;
+        font-size: clamp(13px, 3.6cqw, 14px);
+        cursor: pointer;
+      }
+
+      .js .creating button {
+        display: block;
+      }
+
+      .js .creating ul {
+        position: absolute;
+        right: 0;
+        bottom: 100%;
+      }
+
+      .creating ul {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        margin: 0 0 4px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .js .creating ul {
+        clip-path: inset(100% 0 0 0);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(12px);
+        transition:
+          clip-path 0.35s ease,
+          transform 0.35s ease,
+          opacity 0.35s ease,
+          visibility 0s 0.35s;
+      }
+
+      .js .creating ul.open {
+        clip-path: inset(0);
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition-delay: 0s;
       }
 
       .links a {
@@ -163,12 +224,26 @@
       </div>
 
       <nav class="links">
-        <a href="./writing/">writing</a>
-        <a href="https://github.com/adityavm" rel="nofollow noreferrer"
-          >github</a
-        >
         <a href="./resume.html">resume</a>
+        <div class="creating">
+          <ul id="creating-list">
+            <li><a href="https://github.com/adityavm" rel="nofollow noreferrer">programming</a></li>
+            <li><a href="./writing/">writing</a></li>
+            <li><a href="https://www.flickr.com/photos/adityavm/" rel="nofollow noreferrer">photography</a></li>
+          </ul>
+          <button type="button" aria-expanded="false" aria-controls="creating-list">+ creating</button>
+        </div>
       </nav>
+      <script>
+        const btn = document.querySelector(".creating button");
+        const list = document.getElementById("creating-list");
+        btn.addEventListener("click", () => {
+          const open = !list.classList.contains("open");
+          list.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open);
+          btn.textContent = (open ? "− " : "+ ") + "creating";
+        });
+      </script>
     </main>
   </body>
 </html>
