@@ -109,7 +109,7 @@ function render({ title, date, html, rel, links }) {
     <link href="${rel}css/colors.css" rel="stylesheet" />
     <link href="${rel}css/blog.css" rel="stylesheet" />
   </head>
-  <body>
+  <body${date ? ` data-post-date="${date}"` : ""}>
     <article class="post">
       <header>
         <nav>
@@ -122,6 +122,7 @@ function render({ title, date, html, rel, links }) {
 ${html}
       </div>
     </article>
+    <script src="${rel}js/unread.js" defer></script>
   </body>
 </html>
 `;
@@ -224,3 +225,12 @@ await writeFile(
   }),
 );
 console.log("writing/index.html");
+
+// Stamp the newest post date on the homepage's writing link for the unread dot.
+const homePath = path.join(root, "index.html");
+const latest = posts.map((p) => p.date).filter(Boolean)[0] ?? "";
+const home = await readFile(homePath, "utf8");
+await writeFile(
+  homePath,
+  home.replace(/(<a [^>]*?)(?: data-latest="[^"]*")?( data-unread-writing)(?: data-latest="[^"]*")?/, `$1$2 data-latest="${latest}"`),
+);

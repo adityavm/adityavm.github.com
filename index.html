@@ -65,6 +65,10 @@
         cursor: pointer;
       }
 
+      .creating button .sym {
+        opacity: 0.5;
+      }
+
       .js .creating button {
         display: block;
       }
@@ -228,22 +232,28 @@
         <div class="creating">
           <ul id="creating-list">
             <li><a href="https://github.com/adityavm" rel="nofollow noreferrer">programming</a></li>
-            <li><a href="./writing/">writing</a></li>
+            <li><a href="./writing/" data-unread-writing data-latest="2026-11-22">writing</a></li>
             <li><a href="https://www.flickr.com/photos/adityavm/" rel="nofollow noreferrer">photography</a></li>
           </ul>
-          <button type="button" aria-expanded="false" aria-controls="creating-list">+ creating</button>
+          <button type="button" aria-expanded="false" aria-controls="creating-list"><span class="sym">+</span> creating</button>
         </div>
       </nav>
       <script>
         const btn = document.querySelector(".creating button");
         const list = document.getElementById("creating-list");
-        btn.addEventListener("click", () => {
-          const open = !list.classList.contains("open");
+        const setOpen = (open) => {
           list.classList.toggle("open", open);
           btn.setAttribute("aria-expanded", open);
-          btn.textContent = (open ? "− " : "+ ") + "creating";
+          btn.innerHTML = '<span class="sym">' + (open ? "−" : "+") + "</span> creating";
+        };
+        let timer = setTimeout(() => setOpen(false), 1000);
+        setOpen(true);
+        btn.addEventListener("click", () => {
+          clearTimeout(timer);
+          setOpen(!list.classList.contains("open"));
         });
       </script>
     </main>
+    <script src="./js/unread.js" defer></script>
   </body>
 </html>
