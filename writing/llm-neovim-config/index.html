@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>rewriting my neovim config with LLMs / aditya mukherjee</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../../css/colors.css" rel="stylesheet" />
+    <link href="../../css/blog.css" rel="stylesheet" />
+  </head>
+  <body>
+    <article class="post">
+      <header>
+        <nav>
+          <a href="../../">home</a>
+          <a href="../">writing</a>
+        </nav>
+        <h1>rewriting my neovim config with LLMs</h1>
+        <time datetime="2026-11-22">2026-11-22</time>
+      </header>
+      <div class="content">
+<p>I rebuilt my Neovim config from scratch a little over a month ago, because my work repo was constantly crashing my TSGO LSP server. The repo structure is a bit of a mess, so I didn’t think there was anything wrong with my set up. But after attempting to increase memory and changing various flags over weeks, it still wouldn’t work properly, I decided to bite the bullet and start afresh.</p>
+<p>I initially thought I’ll save my list of old plugins and then selectively bring them back as I find myself missing functionality or features, but as it turned out, I actually didn’t need 90% of them. Plus, whatever features I did miss, I got Opus to write some custom code to implement it just the way I want it<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>. A good example is my custom plugin called “LLM ask” which let’s me pass a bunch of selected lines or the whole file as context, and ask questions via my chosen harness. I’m sure there is a plugin that let’s me do this, but I don’t want all the extra cruft that comes along with it.</p>
+<p>The only plugins I brought back were some handpicked modules of <a href="https://github.com/folke/snacks.nvim" title="snacks.nvim">Snacks</a> and <a href="https://nvim-mini.org" title="mini.nvim">Mini</a>, <a href="https://github.com/folke/flash.nvim" title="flash.nvim">Flash</a>, <a href="https://github.com/folke/noice.nvim" title="noice.nvim">Noice</a>, <a href="https://github.com/b0o/incline.nvim" title="incline.nvim">Incline</a>, and <a href="https://github.com/mawkler/modicator.nvim" title="modicator.nvim">Modicator</a> (which I’m considering replacing with some autocommands). The remaining eight plugins are all custom LLM-rolled.</p>
+<p>I wasn’t too optimistic about the LSP though, but it now works flawlessly. I still haven’t figured out what it was in my old config that was causing the constant crashing, but I was finally able to work in my editor again. I’m still careful about adding a new custom plugin for everything, but there are some interesting ones that I’ve set up for myself that I might release eventually<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup>.</p>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Of course they’re not absolutely unique in their functionality or UI. In fact, they’re highly derivative, from existing plugins or what I’ve seen other people post on the r/neovim subrreddit. But they’re (theoretically) significantly lighter because it has nothing other than exactly the bit I want. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>I’ve also considered just releasing the spec and letting people build it for themselves either by hand or via an LLM. I don’t want to be the maintainer of an AI-slop plugin, but maybe the idea is useful for someone. <a href="#fnref2" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+
+      </div>
+    </article>
+  </body>
+</html>
