@@ -80,6 +80,12 @@ time {
   gap: 2ch;
 }
 
+.posts time {
+  flex-shrink: 0;
+  min-width: 9ch;
+  white-space: nowrap;
+}
+
 a {
   color: var(--text);
   text-decoration: underline var(--accent);
@@ -116,6 +122,24 @@ a {
   color: inherit;
 }
 
+/* Raise superscripts without affecting line height, so lines with a
+   footnote marker keep the same spacing as lines without one. */
+sup,
+sub {
+  position: relative;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+sup {
+  top: -0.5em;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
 .footnote-ref a {
   color: var(--accent);
   text-decoration: none;
@@ -147,4 +171,10 @@ a:hover,
 
 .categories .label {
   color: var(--text-dimmest);
+}
+
+.content hr:not(.footnotes-sep) {
+  border: none;
+  border-top: 1px solid var(--background-dimmer);
+  margin: 48px 0;
 }

@@ -1,7 +1,7 @@
 {
   "scripts": {
     "build:blog": "node scripts/build-blog.mjs",
-    "serve": "python3 -m http.server 3000"
+    "serve": "python3 scripts/serve.py 3000"
   },
   "dependencies": {
     "markdown-it": "^15.0.3",

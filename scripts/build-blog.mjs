@@ -98,6 +98,20 @@ function parseFrontmatter(src) {
   return { meta, body: src.slice(match[0].length) };
 }
 
+// Human-friendly date from an ISO `YYYY-MM-DD` string, e.g. "5 December '26"
+// (long) or "5 Dec '26" (short). Formatted in UTC so the day never shifts.
+function humanDate(iso, month = "long") {
+  if (!iso) return "";
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  const dayMonth = d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month,
+    timeZone: "UTC",
+  });
+  return `${dayMonth} \u2019${String(d.getUTCFullYear()).slice(-2)}`;
+}
+
 function render({ title, date, html, rel, links }) {
   const t = md.utils.escapeHtml(title);
   return `<!doctype html>
@@ -116,7 +130,7 @@ function render({ title, date, html, rel, links }) {
           ${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join("\n          ")}
         </nav>
         <h1>${t}</h1>
-        ${date ? `<time datetime="${date}">${date}</time>` : ""}
+        ${date ? `<time datetime="${date}">${humanDate(date)}</time>` : ""}
       </header>
       <div class="content">
 ${html}
@@ -179,7 +193,7 @@ const listItems = (items, relPrefix = "") =>
   items
     .map((p) => {
       const mark = p.category === "link-list" ? ' <span class="ext" title="short post">\u2014</span>' : "";
-      return `<li><time datetime="${p.date}">${p.date}</time> <a href="${relPrefix}${p.href}">${md.utils.escapeHtml(p.title)}${mark}</a></li>`;
+      return `<li><time datetime="${p.date}">${humanDate(p.date, "short")}</time> <a href="${relPrefix}${p.href}">${md.utils.escapeHtml(p.title)}${mark}</a></li>`;
     })
     .join("\n");
 
