@@ -22,6 +22,23 @@
     s.setAttribute("aria-label", "unread");
     return s;
   };
+  // Append the dot glued to the last word of `el` so it never wraps alone.
+  const appendGlued = (el) => {
+    const glue = document.createElement("span");
+    glue.style.whiteSpace = "nowrap";
+    const last = el.lastChild;
+    if (last && last.nodeType === Node.TEXT_NODE) {
+      const m = last.textContent.match(/\S+\s*$/);
+      if (m) {
+        last.textContent = last.textContent.slice(0, m.index);
+        glue.append(m[0].trimEnd());
+      }
+    } else if (last) {
+      glue.append(last);
+    }
+    glue.append(dot());
+    el.append(glue);
+  };
   const seen = get();
 
   // Post page: record this post as seen.
@@ -35,10 +52,15 @@
   document.querySelectorAll(".posts li").forEach((li) => {
     const date = li.querySelector("time")?.getAttribute("datetime");
     const a = li.querySelector("a");
-    if (date && a && date > seen) a.append(dot());
+    if (date && a && date > seen) appendGlued(a);
   });
 
   // Homepage: dot next to the writing link if a post is newer than last seen.
   const link = document.querySelector("[data-unread-writing]");
-  if (link && (link.dataset.latest || "") > seen) link.after(dot());
+  if (link && (link.dataset.latest || "") > seen) {
+    const glue = document.createElement("span");
+    glue.style.whiteSpace = "nowrap";
+    link.replaceWith(glue);
+    glue.append(link, dot());
+  }
 })();
