@@ -100,7 +100,7 @@ function parseFrontmatter(src) {
 
 // Human-friendly date from an ISO `YYYY-MM-DD` string, e.g. "5 December '26"
 // (long) or "5 Dec '26" (short). Formatted in UTC so the day never shifts.
-function humanDate(iso, month = "long") {
+function humanDate(iso, month = "long", withYear = true) {
   if (!iso) return "";
   const d = new Date(`${iso}T00:00:00Z`);
   if (Number.isNaN(d.getTime())) return iso;
@@ -109,6 +109,7 @@ function humanDate(iso, month = "long") {
     month,
     timeZone: "UTC",
   });
+  if (!withYear) return dayMonth;
   return `${dayMonth} \u2019${String(d.getUTCFullYear()).slice(-2)}`;
 }
 
@@ -189,13 +190,20 @@ for (const file of files) {
 
 posts.sort((a, b) => b.date.localeCompare(a.date));
 
-const listItems = (items, relPrefix = "") =>
-  items
+// Post list items, with a year pill row before the first post of each year.
+const listItems = (items, relPrefix = "") => {
+  let year = null;
+  return items
     .map((p) => {
       const mark = p.category === "link-list" ? ' <span class="ext" title="short post">\u2014</span>' : "";
-      return `<li><time datetime="${p.date}">${humanDate(p.date, "short")}</time> <a href="${relPrefix}${p.href}">${md.utils.escapeHtml(p.title)}${mark}</a></li>`;
+      const y = p.date.slice(0, 4);
+      const pill =
+        y && y !== year ? `<li class="year"><span>${y}</span></li>\n` : "";
+      year = y || year;
+      return `${pill}<li><time datetime="${p.date}">${humanDate(p.date, "short", false)}</time> <a href="${relPrefix}${p.href}">${md.utils.escapeHtml(p.title)}${mark}</a></li>`;
     })
     .join("\n");
+};
 
 // Per-category list pages, one directory deeper than writing/.
 for (const [category, { slug, label }] of Object.entries(CATEGORIES)) {

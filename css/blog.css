@@ -82,8 +82,28 @@ time {
 
 .posts time {
   flex-shrink: 0;
-  min-width: 9ch;
+  min-width: 6ch;
   white-space: nowrap;
+}
+
+/* Year pill, sitting above the date column. */
+.posts li.year {
+  margin: 24px 0 12px;
+}
+
+.posts li.year:first-child {
+  margin-top: 0;
+}
+
+.posts li.year span {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  background-color: var(--background-dim);
+  color: var(--text-dimmer);
+  font-size: 12px;
+  line-height: 1.8;
+  font-variant-numeric: tabular-nums;
 }
 
 a {
