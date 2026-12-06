@@ -13,7 +13,7 @@ So a weekend, and about A$50 later, I have both [quickshell-macos][] and [quicks
 
 [^3]: Neither being _released_ here. They're public and can be used for reference, but use at your own discretion and risk.
 
-![](../../images/quickshell-macos-rice.jpeg)
+![](../../images/quickshell-macos-rice.gif)
 
 My visuals are heavily borrowed from the original Reddit post that triggered all of this, but I am going to slowly iterate on this to make it more mine. Like every new tool, it's not immediately clear what I can do with it, but being able to vibe-code custom command line tools and then using them via Quickshell in some way or another seems pretty powerful.
 
